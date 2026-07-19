@@ -1,0 +1,50 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 3,
+            "passed": 2,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1784431729.5683384,
+            "stop": 1784431729.6073396
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_criterion_1_report_file_exists",
+                "status": "passed",
+                "duration": 0.0006054710001990316,
+                "start": 1784431729.594573,
+                "stop": 1784431729.5962105,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_criterion_2_report_contains_expected_keys",
+                "status": "passed",
+                "duration": 0.00046472100029859575,
+                "start": 1784431729.5964577,
+                "stop": 1784431729.5974293,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_criterion_3_report_values_are_correct",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0008010489996195247,
+                "start": 1784431729.5976255,
+                "stop": 1784431729.606667,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_criterion_3_report_values_are_correct():\n        \"\"\"Criterion 3: /app/report.json contains the correct parsed values.\"\"\"\n        report = json.loads(Path(\"/app/report.json\").read_text())\n>       assert report == {\"total_requests\": 6, \"unique_ips\": 3, \"top_path\": \"/index.html\"}\nE       AssertionError: assert {'top_path': ...nique_ips': 2} == {'top_path': ...nique_ips': 3}\nE         \nE         Differing items:\nE         {'top_path': '/about.html'} != {'top_path': '/index.html'}\nE         {'total_requests': 5} != {'total_requests': 6}\nE         {'unique_ips': 2} != {'unique_ips': 3}\nE         Use -v to get more diff\n\n/tests/test_outputs.py:20: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}
